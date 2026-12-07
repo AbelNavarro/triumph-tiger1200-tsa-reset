@@ -19,3 +19,8 @@ jobs:
         with:
           name: tsa-repair-preview
           path: dist/
+      # Reports a failed build to Picokoi (https://picokoi.com) as an event.
+      - uses: AbelNavarro/picokoi-ping-action@v1
+        if: always()
+        with:
+          event-url: ${{ secrets.PICOKOI_EVENT_URL }}
