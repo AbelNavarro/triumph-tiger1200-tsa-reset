@@ -38,3 +38,7 @@ python tsa_adaption_reset.py --analyze-bundle tsa_l1now_YYYYMMDD_HHMMSS_ffffff
 ```
 
 The reset changes ECU adaptation state and requires explicit owner consent. No gear adaptation reset, DTC clear, programming-mode or firmware-writing operation is included. Keep all local captures private. See [SAFETY.md](SAFETY.md).
+
+## Monitoring
+
+A weekly [heartbeat workflow](.github/workflows/heartbeat.yml) pings [Picokoi](https://picokoi.com/?utm_source=github&utm_medium=readme&utm_campaign=triumph-tiger1200-tsa-reset), which alerts when the run fails or stops arriving.

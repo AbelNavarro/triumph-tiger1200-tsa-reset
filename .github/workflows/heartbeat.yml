@@ -1,0 +1,30 @@
+# Weekly heartbeat, monitored by Picokoi (https://picokoi.com).
+# Picokoi alerts when this scheduled run fails or stops arriving, for example
+# after GitHub disables schedules in an inactive repository.
+# Action: https://github.com/AbelNavarro/picokoi-ping-action
+name: Heartbeat
+
+on:
+  schedule:
+    - cron: "13 6 * * 1" # Mondays 06:13 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  heartbeat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Offline tests
+        run: python tests/run_all.py
+      - name: Ping Picokoi
+        if: always()
+        uses: AbelNavarro/picokoi-ping-action@v1
+        with:
+          ping-url: ${{ secrets.PICOKOI_PING_URL }}
